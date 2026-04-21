@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>JumpStart & Math Blaster | Advanced Learning Programs</title>
+    <!-- Paystack Popup Script -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FEF9F0;
+            color: #2D2A24;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 20px;
+        }
+
+        /* ========== MOBILE-FIRST NAVBAR ========== */
+        .navbar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #FFFFFF;
+            border-radius: 40px;
+            padding: 18px 24px;
+            margin-top: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #FFD966;
+            gap: 14px;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .logo-text h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #E67E22, #F39C12);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo-text p {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #F39C12;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #4A3729;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 50px;
+            transition: 0.2s;
+        }
+        .nav-links a:hover { background: #FFE2B3; color: #E67E22; }
+
+        /* ========== HERO ========== */
+        .hero {
+            background: linear-gradient(135deg, #FFF0DF, #FFE2C7);
+            border-radius: 32px;
+            margin: 24px 0 32px;
+            padding: 32px 24px;
+            box-shadow: 0 15px 30px -8px rgba(0,0,0,0.1);
+        }
+        .hero-content h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2C3E2F;
+            line-height: 1.2;
+        }
+        .hero-content h2 span {
+            background: #FFC107;
+            padding: 0 10px;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 1.4rem;
+        }
+        .hero-content p {
+            font-size: 1rem;
+            margin-top: 16px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* ========== SECTION TITLES ========== */
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 40px 0 24px;
+        }
+        .section-title:before {
+            content: "";
+            margin-right: 10px;
+        }
+
+        /* ========== CARD GRID ========== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 20px 0;
+        }
+        .program-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border: 1px solid #FFE2B3;
+            cursor: pointer;
+        }
+        .program-card:active {
+            transform: scale(0.98);
+        }
+        .card-img {
+            width: 100%;
+            height: 180px;
+            background-color: #FCE5B1;
+            overflow: hidden;
+        }
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .card-content {
+            padding: 18px 16px 22px;
+            text-align: center;
+        }
+        .card-content h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #D35400;
+        }
+        .card-content p {
+            color: #5E4B3A;
+            font-size: 0.8rem;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #2C6E2F;
+            background: #E8F5E6;
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+        .buy-btn {
+            background: linear-gradient(95deg, #F68B1F, #F3A712);
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 12px 0;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .buy-btn:active {
+            transform: scale(0.96);
+            background: #E67E22;
+        }
+
+        /* ========== DOWNLOAD VAULT ========== */
+        .download-section {
+            background: #FFFFFFE6;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 24px 20px;
+            margin: 40px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #FFDEA5;
+        }
+        .download-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        .download-section p {
+            font-size: 0.85rem;
+        }
+        .download-status {
+            background: #FEF5E8;
+            border-radius: 28px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+        .purchased-item {
+            background: white;
+            border-radius: 24px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 14px;
+            border: 1px solid #FFE2B3;
+        }
+        .purchased-item > div:first-child {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .badge-downloaded {
+            background: #E0F2E9;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .btn-download {
+            background: #2E7D32;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+        .btn-download:disabled {
+            background: #BDBDBD;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .alert-message {
+            padding: 12px 16px;
+            border-radius: 32px;
+            margin-top: 16px;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            background: #F7E7CE;
+            border-radius: 32px;
+            margin-top: 30px;
+            font-size: 0.75rem;
+        }
+        footer p {
+            margin: 6px 0;
+        }
+
+        /* ========== BEAUTIFUL EMAIL MODAL ========== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .email-modal {
+            background: white;
+            max-width: 460px;
+            width: 90%;
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .email-modal {
+            transform: scale(1);
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #F68B1F, #F3A712);
+            padding: 28px 24px;
+            text-align: center;
+            color: white;
+        }
+        .modal-header i {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+        .modal-header h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        .modal-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 6px;
+        }
+        .modal-body {
+            padding: 28px 24px 32px;
+        }
+        .input-group {
+            margin-bottom: 24px;
+        }
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #4A3729;
+            font-size: 0.9rem;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 16px 18px;
+            border: 2px solid #FFE2B3;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: 0.2s;
+            background: #FEFAF5;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: #F68B1F;
+            box-shadow: 0 0 0 3px rgba(246,139,31,0.2);
+        }
+        .program-info {
+            background: #FFF4E6;
+            border-radius: 28px;
+            padding: 14px 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .program-info i {
+            font-size: 2rem;
+            color: #F68B1F;
+        }
+        .program-info span {
+            font-weight: 700;
+            color: #D35400;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            flex-direction: column;
+        }
+        .btn-pay {
+            background: linear-gradient(95deg, #F68B1F, #F3A712);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-pay:hover {
+            background: #E67E22;
+            transform: scale(1.02);
+        }
+        .btn-cancel {
+            background: transparent;
+            border: 2px solid #FFE2B3;
+            padding: 12px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #7A6856;
+            transition: 0.2s;
+        }
+        .btn-cancel:hover {
+            background: #FFF0DF;
+        }
+
+        @media (min-width: 640px) {
+            .container { padding: 20px 30px; }
+            .navbar { flex-direction: row; justify-content: space-between; padding: 14px 32px; }
+            .nav-links { gap: 28px; }
+            .hero-content h2 { font-size: 2.4rem; }
+            .hero { padding: 45px 45px; }
+            .card-grid { gap: 30px; }
+            .purchased-item { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+            .btn-download { width: auto; }
+            .modal-buttons { flex-direction: row; }
+            .btn-pay, .btn-cancel { flex: 1; }
+        }
+        @media (min-width: 1024px) {
+            .hero-content h2 { font-size: 3rem; }
+        }
+        .text-center { text-align: center; }
+        button { font-family: inherit; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="navbar">
+        <div class="logo-area">
+            <div class="logo-text">
+                <h1>JumpStart & Math Blaster</h1>
+                <p>Advanced Learning Ecosystem</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#programs"><i class="fas fa-rocket"></i> Programs</a>
+            <a href="#mathblaster"><i class="fas fa-calculator"></i> Math Blaster</a>
+            <a href="#downloadHub"><i class="fas fa-download"></i> My Downloads</a>
+            <a href="support.html"><i class="fas fa-headset"></i> Support</a>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h2><span> Smart Start</span><br>From Toddlers to Grade 5 & Math Blaster</h2>
+            <p>Give your child the gift of academic excellence! From curious toddlers to confident Grade 5 scholars, 
+            our JumpStart Advanced programs make learning irresistible. Watch your little one master reading, math and 
+            problem-solving through playful adventures with Frankie the Dog and friends. Plus, blast off into numbers 
+            with Math Blaster 5-7 and Master the Basics.</p>
+        </div>
+    </div>
+
+    <div id="programs">
+        <div class="section-title">JumpStart Advanced Collection</div>
+        <div class="card-grid" id="jumpstartGrid"></div>
+    </div>
+
+    <div id="mathblaster">
+        <div class="section-title">Math Blaster Series</div>
+        <div class="card-grid" id="mathBlasterGrid"></div>
+    </div>
+
+    <div id="downloadHub" class="download-section">
+        <h2><i class="fas fa-cloud-download-alt"></i> My Learning Vault</h2>
+        <p>✅ After successful payment (3,000 KSh each), your program appears below. <strong>One download per purchase</strong> — cannot download twice.</p>
+        <div id="downloadsContainer" class="download-status">
+            <div class="text-center" style="padding: 20px;">No purchases yet. Tap "Buy Now" on any program. </div>
+        </div>
+        <div id="globalMessage" class="alert-message"></div>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-shield-alt"></i> After payment you receive download link | One-time access per program</p>
+        <p> Frankie, CJ, Edison & Blaster — making learning fun!</p>
+     <img src="download.png" alt="download" style="width: auto; height: auto; max-width: 100%;">
+    </footer>
+</div>
+
+<!-- Beautiful Email Modal -->
+<div id="emailModal" class="modal-overlay">
+    <div class="email-modal">
+        <div class="modal-header">
+            <i class="fas fa-envelope-open-text"></i>
+            <h3>Complete Your Purchase</h3>
+            <p>Enter your email to receive payment receipt & access</p>
+        </div>
+        <div class="modal-body">
+            <div class="program-info" id="modalProgramInfo">
+                <i class="fas fa-graduation-cap"></i>
+                <span id="modalProgramName">JumpStart Program</span>
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" id="modalEmail" placeholder="your@email.com" autocomplete="email">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-pay" id="confirmPayBtn"><i class="fas fa-lock"></i> Pay 3,000 KSh</button>
+                <button class="btn-cancel" id="cancelModalBtn"><i class="fas fa-times"></i> Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ======================= CONFIGURATION =======================
+    // 🔴 REPLACE WITH YOUR REAL PAYSTACK PUBLIC KEY (TEST/LIVE)
+    const PAYSTACK_PUBLIC_KEY = 'pk_live_4279d06f72d52763a9a2b93c18f267ac57a3f5ed'; // REPLACE WITH YOUR KEY
+
+    // 🖼️ REAL IMAGE URLS — REPLACE WITH YOUR ACTUAL IMAGES
+    const PRODUCT_IMAGES = {
+        toddlers: 'TODDLERS.jpg',
+        preschool: 'JSAPS.jpg',
+        kindergarten: 'Advanced_kindergarten_old_case.jpg',
+        grade1: 'Advanced_1st_grade_old_case.jpg',
+        grade2: 'Advanced_2nd_grade_old_case.jpg',
+        grade3: 'JumpStart3rdGrade-1.jpg',
+        grade4: 'JumpStart_Adventures_4th_Grade_1996_Game_Cover.jpg',
+        grade5: '5th_grade_original_case.jpg',
+        mathblaster_57: 'Js_math_2grade.jpg',
+        mathblaster_master: '516T0FFNYTL._AC_.jpg'
+    };
+
+    // 🔗 GOOGLE DRIVE DIRECT DOWNLOAD LINKS (Replace with real file IDs)
+    const DRIVE_LINKS = {
+        toddlers: 'https://archive.org/download/jssa2003/JSSA.iso',
+        preschool: 'https://archive.org/download/jsaps2002/JSAPS.iso',
+        kindergarten: 'https://archive.org/download/JSAKG/JSAKG.iso',
+        grade1: 'https://archive.org/download/jsa-1-g/JSA1G.iso',
+        grade2: 'https://archive.org/download/JSAdvanced2ndGrade/JS%20Advanced%202nd%20Grade.iso',
+        grade3: 'https://archive.org/download/jumpstart3/JUMPSTART_3.iso',
+        grade4: 'https://archive.org/download/js4g1996/JUMPSTART_4TH_GRADE.ISO',
+        grade5: 'https://archive.org/download/jumpstartfifthgrade/JUMP_START_FIFTH_GRADE.iso',
+        mathblaster_57: 'https://archive.org/download/js2mpc1998/JS2M.iso',
+        mathblaster_master: 'https://archive.org/download/nj-mbmtb/nj-mbmtb.iso'
+    };
+
+    const JUMPSTART_PROGRAMS = [
+        { id: 'toddlers', name: 'JumpStart Advanced Toddlers', desc: 'Ages 1-3: Early concepts, songs, motor skills & exploration.' },
+        { id: 'preschool', name: 'JumpStart Advanced Preschool', desc: 'Letters, numbers, shapes, logic — fun foundation.' },
+        { id: 'kindergarten', name: 'JumpStart Advanced Kindergarten', desc: 'Reading, phonics, basic math & creative play.' },
+        { id: 'grade1', name: 'JumpStart Advanced Grade 1', desc: 'Grammar, addition, science & critical thinking.' },
+        { id: 'grade2', name: 'JumpStart Advanced Grade 2', desc: 'Multiplication, storytelling, geography & challenges.' },
+        { id: 'grade3', name: 'JumpStart Advanced Grade 3', desc: 'Fractions, life science, vocabulary & problem solving.' },
+        { id: 'grade4', name: 'JumpStart Advanced Grade 4', desc: 'Decimals, history, reading comprehension & geometry.' },
+        { id: 'grade5', name: 'JumpStart Advanced Grade 5', desc: 'Algebra basics, earth science, writing & advanced logic.' }
+    ];
+
+    const MATH_BLASTER_PROGRAMS = [
+        { id: 'mathblaster_57', name: 'Math Blaster 5-7', desc: 'Ages 5-7: Addition, subtraction, number facts — arcade style.' },
+        { id: 'mathblaster_master', name: 'Math Blaster Master the Basics', desc: 'Multiplication, division, fractions & core fluency.' }
+    ];
+
+    let paidPrograms = JSON.parse(localStorage.getItem('jumpstart_paid_all')) || [];
+    let downloadedPrograms = JSON.parse(localStorage.getItem('jumpstart_downloaded_all')) || [];
+    let pendingProgram = null; // Store program waiting for email
+
+    function savePaid() { localStorage.setItem('jumpstart_paid_all', JSON.stringify(paidPrograms)); }
+    function saveDownloaded() { localStorage.setItem('jumpstart_downloaded_all', JSON.stringify(downloadedPrograms)); }
+
+    function showMessage(msg, type = 'info') {
+        const msgDiv = document.getElementById('globalMessage');
+        if (!msgDiv) return;
+        msgDiv.innerHTML = `<i class="fas fa-bell"></i> ${msg}`;
+        msgDiv.style.backgroundColor = type === 'success' ? '#D9F0DA' : (type === 'error' ? '#FFE0D9' : '#FFF2CF');
+        setTimeout(() => { if(msgDiv) msgDiv.innerHTML = ''; }, 4500);
+    }
+
+    // Beautiful Modal Functions
+    function showEmailModal(programId, programName) {
+        pendingProgram = { id: programId, name: programName };
+        document.getElementById('modalProgramName').innerText = programName;
+        document.getElementById('modalEmail').value = '';
+        const modal = document.getElementById('emailModal');
+        modal.classList.add('active');
+    }
+
+    function hideEmailModal() {
+        document.getElementById('emailModal').classList.remove('active');
+        pendingProgram = null;
+    }
+
+    function proceedWithPayment() {
+        const emailInput = document.getElementById('modalEmail');
+        const email = emailInput.value.trim();
+        if (!email) {
+            showMessage("Please enter a valid email address.", "error");
+            emailInput.style.borderColor = "#E67E22";
+            return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+            showMessage("Please enter a valid email address (e.g., name@example.com).", "error");
+            return;
+        }
+        if (pendingProgram) {
+            initiatePayment(pendingProgram.id, pendingProgram.name, email);
+            hideEmailModal();
+        }
+    }
+
+    // Paystack Payment
+    function initiatePayment(programId, programName, email) {
+        const amountInCents = 3000 * 100;
+        const reference = `JSMB_${programId}_${Date.now()}_${Math.floor(Math.random()*10000)}`;
+        
+        const handler = PaystackPop.setup({
+            key: PAYSTACK_PUBLIC_KEY,
+            email: email,
+            amount: amountInCents,
+            currency: 'KES',
+            ref: reference,
+            metadata: {
+                custom_fields: [
+                    { display_name: "Program", value: programName },
+                    { display_name: "Program ID", value: programId }
+                ]
+            },
+            callback: function(response) {
+                if (response.status === 'success') {
+                    if (!paidPrograms.includes(programId)) {
+                        paidPrograms.push(programId);
+                        savePaid();
+                        showMessage(`✅ Payment successful! "${programName}" unlocked. Go to My Learning Vault to download (one-time).`, 'success');
+                        renderDownloadVault();
+                    } else {
+                        showMessage(`Already purchased ${programName}.`, 'info');
+                    }
+                } else {
+                    showMessage(`Payment was not successful. Please try again.`, 'error');
+                }
+            },
+            onClose: function() {
+                showMessage('Transaction cancelled. You can retry anytime.', 'info');
+            }
+        });
+        handler.openIframe();
+    }
+
+    function renderProductCards() {
+        const jumpGrid = document.getElementById('jumpstartGrid');
+        const mathGrid = document.getElementById('mathBlasterGrid');
+        if (!jumpGrid || !mathGrid) return;
+
+        jumpGrid.innerHTML = '';
+        JUMPSTART_PROGRAMS.forEach(prog => {
+            const imgUrl = PRODUCT_IMAGES[prog.id] || 'https://placehold.co/600x400/FCE5B1/FFFFFF?text=Upload+Image';
+            const card = document.createElement('div');
+            card.className = 'program-card';
+            card.innerHTML = `
+                <div class="card-img">
+                    <img src="${imgUrl}" alt="${prog.name}" loading="lazy" onerror="this.src='https://placehold.co/600x400/FCE5B1/D35400?text=Image+Error'">
+                </div>
+                <div class="card-content">
+                    <h3>${prog.name}</h3>
+                    <p>${prog.desc}</p>
+                    <div class="price-tag">KSh 3,000</div>
+                    <button class="buy-btn" data-id="${prog.id}" data-name="${prog.name}"><i class="fas fa-lock-open"></i> Buy Now</button>
+                </div>
+            `;
+            jumpGrid.appendChild(card);
+        });
+
+        mathGrid.innerHTML = '';
+        MATH_BLASTER_PROGRAMS.forEach(prog => {
+            const imgUrl = PRODUCT_IMAGES[prog.id] || 'https://placehold.co/600x400/FFD966/2C3E2F?text=Math+Blaster';
+            const card = document.createElement('div');
+            card.className = 'program-card';
+            card.innerHTML = `
+                <div class="card-img">
+                    <img src="${imgUrl}" alt="${prog.name}" loading="lazy" onerror="this.src='https://placehold.co/600x400/FFD966/2C3E2F?text=Upload+Image'">
+                </div>
+                <div class="card-content">
+                    <h3>${prog.name}</h3>
+                    <p>${prog.desc}</p>
+                    <div class="price-tag">KSh 3,000</div>
+                    <button class="buy-btn" data-id="${prog.id}" data-name="${prog.name}"><i class="fas fa-lock-open"></i> Buy Now</button>
+                </div>
+            `;
+            mathGrid.appendChild(card);
+        });
+
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const programId = btn.getAttribute('data-id');
+                const programName = btn.getAttribute('data-name');
+                if (!programId) return;
+                if (paidPrograms.includes(programId)) {
+                    showMessage(`You already own "${programName}". Check My Learning Vault.`, 'info');
+                    return;
+                }
+                // Show beautiful modal instead of prompt
+                showEmailModal(programId, programName);
+            });
+        });
+    }
+
+    function renderDownloadVault() {
+        const container = document.getElementById('downloadsContainer');
+        if (!container) return;
+        
+        const purchasedItems = paidPrograms.filter(pid => pid);
+        if (purchasedItems.length === 0) {
+            container.innerHTML = `<div class="text-center" style="padding: 25px;"><i class="fas fa-shopping-cart"></i> No purchases yet. Buy any program above (3,000 KSh).</div>`;
+            return;
+        }
+
+        let html = `<h3 style="font-size:1.2rem; margin-bottom:12px;"><i class="fas fa-check-circle" style="color:#2E7D32"></i> Your Purchased Programs (One Download Each)</h3>`;
+        for (let progId of purchasedItems) {
+            let displayName = '';
+            let allPrograms = [...JUMPSTART_PROGRAMS, ...MATH_BLASTER_PROGRAMS];
+            let found = allPrograms.find(p => p.id === progId);
+            displayName = found ? found.name : progId;
+            const alreadyDownloaded = downloadedPrograms.includes(progId);
+            const driveLink = DRIVE_LINKS[progId] || '';
+            const isPlaceholder = !driveLink || driveLink.includes('REPLACE_') || driveLink.includes('PLACEHOLDER');
+            
+            html += `
+                <div class="purchased-item">
+                    <div><strong>📘 ${displayName}</strong></div>
+                    <div>
+                        ${alreadyDownloaded ? '<span class="badge-downloaded"><i class="fas fa-check-double"></i> Downloaded (1/1)</span>' : '<span class="badge-downloaded" style="background:#FFF0CF;">✔️ Ready to download</span>'}
+                    </div>
+                    <div style="width:100%;">
+                        <button class="btn-download" data-program="${progId}" ${alreadyDownloaded ? 'disabled' : ''} ${isPlaceholder ? 'disabled title="Set Google Drive link in DRIVE_LINKS"' : ''}>
+                            <i class="fas fa-download"></i> ${alreadyDownloaded ? 'Already Downloaded' : (isPlaceholder ? 'Set Drive Link' : 'Download Now')}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+
+        document.querySelectorAll('.btn-download').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const prog = btn.getAttribute('data-program');
+                if (!prog) return;
+                if (downloadedPrograms.includes(prog)) {
+                    showMessage(`You have already downloaded ${prog}. One-time access only.`, 'warning');
+                    return;
+                }
+                if (!paidPrograms.includes(prog)) {
+                    showMessage(`No purchase found for this program.`, 'error');
+                    return;
+                }
+                const link = DRIVE_LINKS[prog];
+                if (!link || link.includes('REPLACE_') || link.includes('PLACEHOLDER')) {
+                    showMessage(`Google Drive link not configured for ${prog}. Please update DRIVE_LINKS in code.`, 'error');
+                    return;
+                }
+                window.open(link, '_blank');
+                if (!downloadedPrograms.includes(prog)) {
+                    downloadedPrograms.push(prog);
+                    saveDownloaded();
+                    showMessage(`✅ ${prog} download started! You cannot download this program again.`, 'success');
+                    renderDownloadVault();
+                }
+            });
+        });
+    }
+
+    function checkDrivePlaceholders() {
+        let missing = [];
+        for (let [key, val] of Object.entries(DRIVE_LINKS)) {
+            if (!val || val.includes('REPLACE_') || val.includes('PLACEHOLDER')) missing.push(key);
+        }
+        if (missing.length > 0) {
+            setTimeout(() => {
+                showMessage(`⚠️ Demo setup: Replace ${missing.length} Google Drive file IDs in DRIVE_LINKS for actual downloads.`, 'info');
+            }, 1500);
+        }
+    }
+
+    // Modal event listeners
+    document.getElementById('confirmPayBtn').addEventListener('click', proceedWithPayment);
+    document.getElementById('cancelModalBtn').addEventListener('click', hideEmailModal);
+    document.getElementById('emailModal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('emailModal')) hideEmailModal();
+    });
+    document.getElementById('modalEmail').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') proceedWithPayment();
+    });
+
+    function init() {
+        renderProductCards();
+        renderDownloadVault();
+        checkDrivePlaceholders();
+    }
+    init();
+</script>
+</body>
+</html>
